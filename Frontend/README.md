@@ -1,0 +1,1 @@
+This is an app to split the checks after hanging out with friends.
