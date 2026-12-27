@@ -10,8 +10,12 @@ app = FastAPI(title="Split Check Session API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Tighten to your frontend URL in production
-    allow_credentials=False,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "https://happy-ours-neon.vercel.app/",
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -35,7 +39,7 @@ class AssignmentUpdate(BaseModel):
 def serialize_session(session_id: str, session: dict) -> dict:
     participants = session["participants"]
     participant_count = len(participants)
-    
+
     totals = {p["id"]: 0.0 for p in session["participants"]}
     item_totals = {p["id"]: 0.0 for p in session["participants"]}
 
