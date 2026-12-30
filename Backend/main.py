@@ -151,7 +151,6 @@ async def scan_receipt(file: UploadFile = File(...)):
                 "session_id": session_id,
                 "name": item.name,
                 "price": float(item.price),
-                "quantity": float(item.quantity),
             }
             for item in parsed.items
         ]
