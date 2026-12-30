@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   DndContext,
   PointerSensor,
@@ -109,6 +109,28 @@ export default function App() {
     useSensor(TouchSensor, { activationConstraint: { delay: 120, tolerance: 6 } })
   );
 
+  // 1. Shared loader for initial URL load + refresh + manual join
+  async function loadSession(sessionId) {
+    setStatus("Loading session...");
+    const res = await fetch(`${API_BASE}/api/sessions/${sessionId}`);
+    if (res.ok) {
+      const data = await res.json();
+      setSession(data);
+      setStatus("");
+    } else {
+      setStatus("Session not found.");
+    }
+  }
+
+  // 2. Read ?session= on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlSessionId = params.get("session");
+    if (urlSessionId) {
+      loadSession(urlSessionId);
+    }
+  }, []);
+
   async function handleReceiptCapture(e) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -125,9 +147,14 @@ export default function App() {
       const data = await res.json();
       setSession(data);
       setStatus("");
+
+    // 3. Put the session_id in the URL after scanning
+      const newUrl = `${window.location.pathname}?session=${data.session_id}`;
+      window.history.replaceState({}, "", newUrl);
     } else {
       setStatus("Could not scan receipt.");
     }
+    
   }
 
   async function handleAddParticipant(e) {
