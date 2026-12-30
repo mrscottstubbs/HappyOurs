@@ -168,7 +168,7 @@ export default function App() {
 
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "16px", fontFamily: "sans-serif" }}>
-      <h1>Split Check</h1>
+      <h1>Happy Ours</h1>
 
       <label
         style={{
